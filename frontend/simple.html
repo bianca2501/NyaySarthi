@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NyaySarthi - Simple Test</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+            padding: 8rem 2rem;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .highlight {
+            color: #6366f1;
+        }
+        p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+        button {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background: #0f172a;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+            border: 1px solid #334155;
+        }
+        .modal-content h2 {
+            color: #6366f1;
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        .error {
+            background: rgba(239,68,68,0.2);
+            color: #ef4444;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .dashboard {
+            display: none;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-top: 80px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: #1e293b;
+            border: 2px solid;
+            border-radius: 16px;
+            padding: 2rem;
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+        .icon i {
+            font-size: 2.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="home" class="container">
+        <h1>Welcome to <span class="highlight">NyaySarthi</span></h1>
+        <p>AI-Powered Legal Assistant for Indian Lawyers</p>
+        <button onclick="showLogin()">Get Started</button>
+    </div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h2>Welcome Back</h2>
+            <p style="text-align: center; color: #94a3b8; margin-bottom: 1.5rem;">Login to your account</p>
+            <div id="loginError" class="error" style="display: none;"></div>
+            <input type="email" id="loginEmail" placeholder="Email" value="demo@lawyer.com">
+            <input type="password" id="loginPassword" placeholder="Password" value="demolawyer123">
+            <button onclick="handleLogin()" style="width: 100%;">Login</button>
+            <div style="margin-top: 1.5rem; padding: 1rem; background: #1e293b; border-radius: 8px; text-align: center;">
+                <p style="color: #94a3b8; margin-bottom: 0.5rem;">Demo Credentials:</p>
+                <p style="color: #6366f1;">demo@lawyer.com / demolawyer123</p>
+            </div>
+            <button onclick="hideLogin()" style="width: 100%; background: transparent; border: 1px solid #334155; margin-top: 1rem;">Cancel</button>
+        </div>
+    </div>
+
+    <div id="dashboard" class="dashboard">
+        <div class="dashboard-header">
+            <div>
+                <h1 style="color: #6366f1; margin: 0;" id="welcomeName">Welcome back!</h1>
+                <p style="color: #94a3b8; margin-top: 0.5rem;" id="userEmail"></p>
+            </div>
+            <button onclick="handleLogout()" style="background: #ef4444; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+        <div class="grid">
+            <div class="card" style="border-color: #6366f1;" onclick="goToPage('/chatbot')">
+                <div class="icon" style="background: rgba(99,102,241,0.1);">
+                    <i class="fas fa-robot" style="color: #6366f1;"></i>
+                </div>
+                <h3>AI Chatbot</h3>
+                <p style="color: #94a3b8;">24/7 AI legal assistant</p>
+                <button style="background: #6366f1; width: 100%; margin-top: 1rem;">Launch</button>
+            </div>
+            <div class="card" style="border-color: #10b981;" onclick="goToPage('/case-predictor')">
+                <div class="icon" style="background: rgba(16,185,129,0.1);">
+                    <i class="fas fa-chart-line" style="color: #10b981;"></i>
+                </div>
+                <h3>Case Predictor</h3>
+                <p style="color: #94a3b8;">Predict case outcomes with AI</p>
+                <button style="background: #10b981; width: 100%; margin-top: 1rem;">Launch</button>
+            </div>
+            <div class="card" style="border-color: #f59e0b;" onclick="goToPage('/document-generator')">
+                <div class="icon" style="background: rgba(245,158,11,0.1);">
+                    <i class="fas fa-file-contract" style="color: #f59e0b;"></i>
+                </div>
+                <h3>Document Generator</h3>
+                <p style="color: #94a3b8;">Auto-generate legal documents</p>
+                <button style="background: #f59e0b; width: 100%; margin-top: 1rem;">Launch</button>
+            </div>
+            <div class="card" style="border-color: #8b5cf6;" onclick="goToPage('/courtroom-prep')">
+                <div class="icon" style="background: rgba(139,92,246,0.1);">
+                    <i class="fas fa-gavel" style="color: #8b5cf6;"></i>
+                </div>
+                <h3>Courtroom Prep</h3>
+                <p style="color: #94a3b8;">Prepare for hearings</p>
+                <button style="background: #8b5cf6; width: 100%; margin-top: 1rem;">Launch</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pageContent" style="display: none; padding: 2rem; margin-top: 80px; text-align: center;">
+        <button onclick="goBack()" style="margin-bottom: 2rem; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer;" id="backBtn">← Back to Dashboard</button>
+        <div style="background: #1e293b; border-radius: 16px; padding: 3rem;">
+            <i id="pageIcon" class="fas fa-robot" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+            <h1 id="pageTitle"></h1>
+            <p id="pageDesc" style="color: #94a3b8; font-size: 1.1rem;"></p>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let currentUser = null;
+
+        function showLogin() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+
+        function hideLogin() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('loginError').style.display = 'none';
+        }
+
+        async function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const errorDiv = document.getElementById('loginError');
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    currentUser = data.user;
+                    hideLogin();
+                    showDashboard();
+                } else {
+                    errorDiv.textContent = data.message || 'Login failed';
+                    errorDiv.style.display = 'block';
+                }
+            } catch (err) {
+                errorDiv.textContent = 'Cannot connect to server. Make sure backend is running on port 5000';
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        function showDashboard() {
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            document.getElementById('pageContent').style.display = 'none';
+            document.getElementById('welcomeName').innerHTML = `Welcome back, ${currentUser.name}!`;
+            document.getElementById('userEmail').innerHTML = `<i class="fas fa-envelope"></i> ${currentUser.email}`;
+            window.history.pushState({}, '', '/dashboard');
+        }
+
+        function showHome() {
+            document.getElementById('home').style.display = 'block';
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('pageContent').style.display = 'none';
+            window.history.pushState({}, '', '/');
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            currentUser = null;
+            showHome();
+        }
+
+        function goToPage(page) {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('pageContent').style.display = 'block';
+            
+            const pages = {
+                '/chatbot': { icon: 'fa-robot', color: '#6366f1', title: 'AI Legal Chatbot', desc: 'Your AI legal assistant is being prepared. Coming soon!' },
+                '/case-predictor': { icon: 'fa-chart-line', color: '#10b981', title: 'Case Outcome Predictor', desc: 'AI-powered case prediction. Coming soon!' },
+                '/document-generator': { icon: 'fa-file-contract', color: '#f59e0b', title: 'Legal Document Generator', desc: 'Auto-generate legal documents. Coming soon!' },
+                '/courtroom-prep': { icon: 'fa-gavel', color: '#8b5cf6', title: 'Courtroom Preparation', desc: 'AI-powered courtroom strategies. Coming soon!' }
+            };
+            
+            const data = pages[page];
+            document.getElementById('pageIcon').className = `fas ${data.icon}`;
+            document.getElementById('pageIcon').style.color = data.color;
+            document.getElementById('pageTitle').innerHTML = data.title;
+            document.getElementById('pageTitle').style.color = data.color;
+            document.getElementById('pageDesc').innerHTML = data.desc;
+            document.getElementById('backBtn').style.background = data.color;
+            
+            window.history.pushState({}, '', page);
+        }
+
+        function goBack() {
+            const user = localStorage.getItem('user');
+            if (user) {
+                currentUser = JSON.parse(user);
+                showDashboard();
+            } else {
+                showHome();
+            }
+        }
+
+        // Check for existing session on load
+        const storedUser = localStorage.getItem('user');
+        if (storedUser && window.location.pathname !== '/') {
+            currentUser = JSON.parse(storedUser);
+            showDashboard();
+        } else if (window.location.pathname !== '/') {
+            showHome();
+        }
+    </script>
+</body>
+</html>
